@@ -1,1 +1,6 @@
-javascript:void(document.body.parentElement.style.filter=(document.body.parentElement.style.filter=='')?%27invert() hue-rotate(180deg)%27:%27%27)
+javascript:(function(){
+	var node = document.createElement("style");
+	node.type = "text/css";
+	node.innerHTML = 'body, img { filter: invert() hue-rotate(180deg) !important; }';
+	document.getElementsByTagName("head")[0].appendChild(node);
+})()
