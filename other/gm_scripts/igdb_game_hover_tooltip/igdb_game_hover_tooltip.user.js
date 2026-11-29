@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         IGDB game hover tooltip
 // @namespace    igdb-game-hover-tooltip
-// @version      1.4.11
+// @version      1.4.12
 // @description  On game sites, hover over a game to display a tooltip with the game's rating, summary, and related info
 // @license      ISC
 // @match        *://*.humblebundle.com/*
@@ -88,6 +88,8 @@
 // @connect      id.twitch.tv
 // @connect      api.igdb.com
 // @connect      images.igdb.com
+// @downloadURL https://update.greasyfork.org/scripts/574637/IGDB%20game%20hover%20tooltip.user.js
+// @updateURL https://update.greasyfork.org/scripts/574637/IGDB%20game%20hover%20tooltip.meta.js
 // ==/UserScript==
 
 /* eslint-env es2025 */
@@ -202,26 +204,8 @@
     }
 
     if (isHumbleBundle) {
-      var cc = start.closest && start.closest(".content-choice");
-      if (cc) {
-        var ct0 = cc.querySelector(".content-choice-title");
-        if (ct0) {
-          var t0 = normalizeTitleText(ct0.textContent || "");
-          if (t0) return t0;
-        }
-      } else {
-        return null;
-      }
-      var el = start;
-      var i;
-      for (i = 0; i < 12 && el; i++, el = el.parentElement) {
-        if (!el || !el.querySelector) continue;
-        var ct = el.querySelector(".content-choice-title");
-        if (ct) {
-          var t = normalizeTitleText(ct.textContent || "");
-          if (t) return t;
-        }
-      }
+      var elem = start.closest(".group\\/product-title, h3");
+      if (elem) return elem.textContent;
     }
 
     var a = start.closest && start.closest("a");
